@@ -22,6 +22,18 @@ const HOUR_MS = 60 * 60 * 1000;
 const MAX_MILESTONES = 25;
 const MAX_LABEL_LENGTH = 100;
 const MAX_LEADERBOARD_ENTRIES = 10;
+const VOICE_TIER_EMOJIS = Object.freeze([
+  '<:tier1:1578139903290642492>',
+  '<:tier2:1578139981535514736>',
+  '<:tier3:1578140031602925568>',
+  '<:tier4:1578140051026608328>',
+  '<:tier5:1578140069804380251>',
+  '<:tier6:1578140104759709743>',
+  '<:tier7:1578140124930375851>',
+  '<:tier8:1578140182266519572>',
+  '<:tier9:1578140216600957061>',
+  '<:tier10:1578140242328817774>',
+]);
 
 /**
  * Ready-made milestone ladder. Role IDs start empty and are assigned through
@@ -326,6 +338,35 @@ export function buildMilestoneMentionPayload(userId, milestone, next, { isTest =
   };
 }
 
+export function buildMilestoneAnnouncementDescription({
+  userId,
+  guildName,
+  totalMs,
+  rank,
+  milestone,
+  next,
+  tierNumber,
+}) {
+  const milestoneText = formatMilestoneReference(milestone, 'hours');
+  const nextMilestoneText = next
+    ? formatMilestoneReference(next, 'hours')
+    : '🏆 Tier tertinggi tercapai!';
+  const tierEmoji = VOICE_TIER_EMOJIS[tierNumber - 1] || '';
+
+  return (
+    `## <a:itemcyantada:1573389100730552321> MILESTONE ACHIEVED\n\n` +
+    `selamat buat <@${userId}> yang berhasil mencapai\n` +
+    `**${milestoneText}** di **${guildName}**\n\n` +
+    `Makasih udah sering nemenin dan ngeramein voice channel. terus aktif, makin akrab sama member lain, dan nikmatin keseruannya bareng-bareng!\n\n` +
+    `<:stats:1571992208058617867> **VOICE STATISTICS**\n` +
+    `<a:clock:1571422433427324938> **Total Voice:** **${formatAnnouncementDuration(totalMs)}**\n` +
+    `<:trophy:1571992156976193536> **Global Rank:** **#${rank ?? '-'}**\n` +
+    `${tierEmoji ? `${tierEmoji} ` : ''}**Current Milestone:** ${milestoneText}\n` +
+    `<:dart:1571992186751287549> **Next Milestone:** ${nextMilestoneText}\n\n` +
+    `Perjalanan masih panjang, jangan berhenti sampai di sini. Sampai ketemu di milestone berikutnya`
+  );
+}
+
 async function postMilestoneAnnouncement(
   client,
   guild,
@@ -354,22 +395,17 @@ async function postMilestoneAnnouncement(
     const milestoneIndex = config.milestones.findIndex((entry) => entry.hours === milestone.hours);
     const displayTierLabel = VOICE_MILESTONE_PRESET[milestoneIndex]?.label
       || `Tier ${milestoneIndex + 1}`;
-    const milestoneText = formatMilestoneReference(milestone, 'hours');
-    const nextMilestoneText = next
-      ? formatMilestoneReference(next, 'hours')
-      : '🏆 Tier tertinggi tercapai!';
     const embed = new EmbedBuilder()
       .setColor(role?.color || 0xD6B15E)
-      .setDescription(
-        `## <a:itemcyantada:1573389100730552321> MILESTONE ACHIEVED\n\n` +
-        `selamat buat <@${userId}> yang berhasil mencapai **${milestoneText}** di **${guild.name}**\n\n` +
-        `Makasih udah sering nemenin dan ngeramein voice channel. terus aktif, makin akrab sama member lain, dan nikmatin keseruannya bareng-bareng!\n\n` +
-        `<:stats:1571992208058617867> **VOICE STATISTICS**\n` +
-        `<a:clock:1571422433427324938> Total Voice: ${formatAnnouncementDuration(totalMs)}\n` +
-        `<:trophy:1571992156976193536> Global Rank: #${rank ?? '-'}\n` +
-        `<:dart:1571992186751287549> Next Milestone: ${nextMilestoneText}\n\n` +
-        `Perjalanan masih panjang, jangan berhenti sampai di sini. Sampai ketemu di milestone berikutnya`,
-      )
+      .setDescription(buildMilestoneAnnouncementDescription({
+        userId,
+        guildName: guild.name,
+        totalMs,
+        rank,
+        milestone,
+        next,
+        tierNumber: milestoneIndex + 1,
+      }))
       .setFooter({
         text: isTest ? `${guild.name} · Test preview, role dan progres tidak berubah` : guild.name,
       });

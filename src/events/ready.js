@@ -4,6 +4,7 @@ import config from "../config/application.js";
 import { reconcileReactionRoleMessages } from "../services/reactionRoleService.js";
 import { reconcileTicketPanels, reconcileVerificationPanels, reconcileReactionRolePanelHealth } from "../services/panelHealthService.js";
 import { startLiveStatusUpdater } from "../services/musicStatusService.js";
+import { applyDefaultBotStyle } from "../services/botStyleService.js";
 import {
   initializeVoiceMilestoneSessions,
   startVoiceMilestoneLeaderboardUpdater,
@@ -56,6 +57,10 @@ export default {
       startupLog(`Ready! Logged in as ${client.user.tag}`);
       startupLog(`Serving ${client.guilds.cache.size} guild(s)`);
       startupLog(`Loaded ${client.commands.size} commands`);
+
+      void applyDefaultBotStyle(client).catch((error) => {
+        logger.warn("Failed to apply default bot display style:", error);
+      });
 
       const voice247Summary = await restoreVoice247Connections(client);
       startupLog(
