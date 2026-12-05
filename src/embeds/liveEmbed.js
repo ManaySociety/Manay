@@ -28,12 +28,14 @@ export function buildLiveEmbed(client, platform, data = {}) {
   const name = data.name || data.username || 'Unknown';
   const username = data.username ? String(data.username).replace(/^@/, '') : null;
   const viewers = data.viewers != null ? formatNumber(data.viewers) : null;
+  const totalViewers = data.totalViewers != null ? formatNumber(data.totalViewers) : null;
   const started = relativeTime(data.startedAt);
   const fields = [];
 
   pushField(fields, 'Status', `${emojis.liveStarted} **LIVE**`, false);
   pushField(fields, 'Streamer', `**${name}**`, false);
   pushField(fields, 'Viewers', viewers ? `**${viewers}**` : null, false);
+  pushField(fields, 'Total Viewers', totalViewers ? `**${totalViewers}**` : null, false);
   pushField(fields, 'Platform', `**${platformEmoji(platform)} ${label}**`, false);
   pushField(fields, 'Username', username ? `**@${username}**` : null, false);
   pushField(fields, 'Started', started, false);

@@ -20,6 +20,7 @@ test('live-start embed contains the expected stream details', () => {
     title: 'dari kontak anda',
     url: 'https://www.tiktok.com/@baba_donk.1/live',
     viewers: 53,
+    totalViewers: 1582,
     startedAt: startEpoch * 1000,
   });
   const fields = fieldsByName(embed);
@@ -31,6 +32,7 @@ test('live-start embed contains the expected stream details', () => {
     'Status',
     'Streamer',
     'Viewers',
+    'Total Viewers',
     'Platform',
     'Username',
     'Started',
@@ -39,6 +41,7 @@ test('live-start embed contains the expected stream details', () => {
   assert.equal(fields.Status, `${emojis.liveStarted} **LIVE**`);
   assert.equal(fields.Streamer, '**Baba_donk**');
   assert.equal(fields.Viewers, '**53**');
+  assert.equal(fields['Total Viewers'], '**1,582**');
   assert.equal(fields.Platform, `**${platformEmoji('tiktok')} TikTok**`);
   assert.equal(fields.Username, '**@baba_donk.1**');
   assert.equal(fields.Started, `<t:${startEpoch}:R>`);

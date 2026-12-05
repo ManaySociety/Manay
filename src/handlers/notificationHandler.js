@@ -432,6 +432,7 @@ export function sampleEventData(eventKey) {
       thumbnail: null,
       avatar: null,
       viewers: 1234,
+      totalViewers: 5678,
       startedAt: now,
     };
   }

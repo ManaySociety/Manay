@@ -128,7 +128,7 @@ function normalizeLive(live = {}) {
     id: live.id || live.roomId || live.room_id || null,
     title: live.title || live.roomTitle || null,
     viewers: toNumber(live.viewers ?? live.viewerCount ?? live.userCount ?? live.viewer_count),
-    totalViewers: toNumber(live.totalViewers ?? live.total_viewers ?? live.totalViews ?? live.total_views),
+    totalViewers: toNumber(live.totalViewers ?? live.total_viewers ?? live.totalUser ?? live.total_user ?? live.totalViews ?? live.total_views),
     startedAt: toMs(live.startedAt ?? live.startTime ?? live.createTime ?? live.created_at),
     thumbnail: live.coverUrl || live.cover || live.thumbnail || null,
     url: live.url || live.shareUrl || null,
