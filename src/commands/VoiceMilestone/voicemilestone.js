@@ -276,12 +276,14 @@ async function handleSetChannel(interaction, client) {
 
 async function handleTest(interaction, client) {
     const hours = interaction.options.getInteger('hours');
+    const targetUser = interaction.options.getUser('user') || interaction.user;
+    const targetMember = targetUser.id === interaction.user.id ? interaction.member : null;
     const result = await sendVoiceMilestoneTestAnnouncement(
         client,
         interaction.guild,
-        interaction.user.id,
+        targetUser.id,
         hours,
-        interaction.member,
+        targetMember,
     );
 
     if (!result.ok) {
@@ -299,7 +301,7 @@ async function handleTest(interaction, client) {
 
     const embed = baseEmbed('Voice Milestone Test', { enabled: true })
         .setDescription(
-            `Preview sent to <#${result.channelId}>. No voice time or roles were changed.` +
+            `Preview for ${targetUser} sent to <#${result.channelId}>. No voice time or roles were changed.` +
             (result.imageGenerated ? '' : '\nThe text preview was sent, but the card image could not be rendered.'),
         );
     await replyEmbed(interaction, embed);
@@ -501,7 +503,13 @@ export default {
                         });
                     }
                     return option;
-                }))
+                })
+                .addUserOption((option) =>
+                    option
+                        .setName('user')
+                        .setDescription('User to show in the preview (defaults to you)')
+                        .setRequired(false))
+                )
         .addSubcommand((subcommand) =>
             subcommand
                 .setName('remove')
