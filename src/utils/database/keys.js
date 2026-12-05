@@ -120,10 +120,6 @@ export function getChatLeaderboardConfigKey(guildId) {
     return `guild:${guildId}:chatleaderboard:config`;
 }
 
-export function getAnnouncementChannelKey(guildId) {
-    return `guild:${guildId}:announcement:config`;
-}
-
 export function getBoosterCustomRoleKey(guildId, userId) {
     return `booster-custom-role:${guildId}:${userId}`;
 }

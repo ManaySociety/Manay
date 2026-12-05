@@ -46,7 +46,6 @@ export {
     getVoiceMilestoneUsersPrefix,
     getGiveawayEntryKey,
     getGiveawayLockKey,
-    getAnnouncementChannelKey,
     getBoosterCustomRoleKey,
     canonicalizeKey,
     getLegacyVariantsForCanonical,
