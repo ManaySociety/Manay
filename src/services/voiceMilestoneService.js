@@ -312,6 +312,20 @@ export function formatMilestoneReference(milestone, unit = 'jam', label = milest
   return formatMilestoneName(label, milestone.hours, unit);
 }
 
+export function buildMilestoneMentionPayload(userId, milestone, next, { isTest = false } = {}) {
+  const roleMentions = [...new Set([milestone?.roleId, next?.roleId].filter(Boolean))];
+  return {
+    content: isTest
+      ? '🧪 Ini preview pengumuman pesan voice milestone'
+      : [`<@${userId}>`, ...roleMentions.map((roleId) => `<@&${roleId}>`)].join(' '),
+    allowedMentions: {
+      parse: [],
+      users: [userId],
+      roles: isTest ? [] : [...new Set(roleMentions)],
+    },
+  };
+}
+
 async function postMilestoneAnnouncement(
   client,
   guild,
@@ -340,9 +354,9 @@ async function postMilestoneAnnouncement(
     const milestoneIndex = config.milestones.findIndex((entry) => entry.hours === milestone.hours);
     const displayTierLabel = VOICE_MILESTONE_PRESET[milestoneIndex]?.label
       || `Tier ${milestoneIndex + 1}`;
-    const milestoneText = formatMilestoneName(milestone.label, milestone.hours, 'hours');
+    const milestoneText = formatMilestoneReference(milestone, 'hours');
     const nextMilestoneText = next
-      ? formatMilestoneName(next.label, next.hours, 'hours')
+      ? formatMilestoneReference(next, 'hours')
       : '🏆 Tier tertinggi tercapai!';
     const embed = new EmbedBuilder()
       .setColor(role?.color || 0xD6B15E)
@@ -393,9 +407,10 @@ async function postMilestoneAnnouncement(
     }
 
     const payload = {
-      content: isTest ? '🧪 Ini preview pengumuman pesan voice milestone' : `<@${userId}>`,
+      // Mentions inside embeds are visual only; include them in message content
+      // as well so Discord can notify only the intended member and milestone roles.
+      ...buildMilestoneMentionPayload(userId, milestone, next, { isTest }),
       embeds: [embed],
-      allowedMentions: { users: isTest ? [userId] : [userId] },
     };
     if (cardBuffer) {
       payload.files = [new AttachmentBuilder(cardBuffer, { name: 'voice-milestone.png' })];
