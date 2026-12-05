@@ -6,7 +6,7 @@ import { configureChatLeaderboard } from '../../services/chatLeaderboardService.
 
 export default {
   data: new SlashCommandBuilder()
-    .setName('chatleaderboard')
+    .setName('chat')
     .setDescription('Set up an auto-updating all-time chat message leaderboard')
     .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild)
     .addSubcommand((subcommand) =>
