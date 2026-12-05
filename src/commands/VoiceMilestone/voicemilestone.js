@@ -64,7 +64,7 @@ function milestoneListLines(guild, milestones) {
 
     return milestones.map((milestone) => {
         const role = milestone.roleId ? guild.roles.cache.get(milestone.roleId) : null;
-        const roleText = role ? role.toString() : '`not set`';
+        const roleText = role ? `\`${role.name.replaceAll('`', "'")}\`` : '`not set`';
         return `**${milestone.hours}h** · ${milestone.label} · ${roleText}`;
     }).join('\n');
 }
@@ -220,12 +220,24 @@ async function handleCreateRoles(interaction, client) {
 async function handleSetRole(interaction, client) {
     const guild = interaction.guild;
     const hours = interaction.options.getInteger('hours', true);
-    const role = interaction.options.getRole('role', true);
+    const selectedRole = interaction.options.getRole('role', true);
     const label = interaction.options.getString('label');
+    const role = selectedRole?.guild?.id === guild.id
+        ? guild.roles.cache.get(selectedRole.id)
+            || await guild.roles.fetch(selectedRole.id).catch(() => null)
+        : null;
 
     const config = await getVoiceMilestoneConfig(client, guild.id);
 
-    if (!role || role.id === guild.id) {
+    if (!role) {
+        await replyUserError(interaction, {
+            type: ErrorTypes.VALIDATION,
+            message: 'Role itu tidak ditemukan di server ini. Pilih role yang dibuat di server ini; role dari server lain tidak bisa dipakai.',
+        });
+        return;
+    }
+
+    if (role.id === guild.id) {
         await replyUserError(interaction, {
             type: ErrorTypes.VALIDATION,
             message: 'Please choose a specific role — the `@everyone` role cannot be used.',
@@ -246,7 +258,7 @@ async function handleSetRole(interaction, client) {
 
     const embed = baseEmbed(`Tier ${hours}h updated`, saved)
         .setDescription(
-            `**${hours}h** now grants ${role}.\n` +
+            `**${hours}h** now grants **${role.name}**.\n` +
             (roleIsAssignable(guild, role)
                 ? 'The role is assignable.'
                 : '⚠️ This role is above my highest role, so I cannot assign it. Move it below my role.'),

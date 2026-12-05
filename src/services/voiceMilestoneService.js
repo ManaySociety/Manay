@@ -324,16 +324,14 @@ export function formatMilestoneReference(milestone, unit = 'jam', label = milest
   return formatMilestoneName(label, milestone.hours, unit);
 }
 
-export function buildMilestoneMentionPayload(userId, milestone, next, { isTest = false } = {}) {
-  const roleMentions = [...new Set([milestone?.roleId, next?.roleId].filter(Boolean))];
+export function buildMilestoneMentionPayload(userId, { isTest = false } = {}) {
   return {
     content: isTest
       ? '🧪 Ini preview pengumuman pesan voice milestone'
-      : [`<@${userId}>`, ...roleMentions.map((roleId) => `<@&${roleId}>`)].join(' '),
+      : `<@${userId}>`,
     allowedMentions: {
       parse: [],
-      users: [userId],
-      roles: isTest ? [] : [...new Set(roleMentions)],
+      users: isTest ? [] : [userId],
     },
   };
 }
@@ -445,7 +443,7 @@ async function postMilestoneAnnouncement(
     const payload = {
       // Mentions inside embeds are visual only; include them in message content
       // as well so Discord can notify only the intended member and milestone roles.
-      ...buildMilestoneMentionPayload(userId, milestone, next, { isTest }),
+      ...buildMilestoneMentionPayload(userId, { isTest }),
       embeds: [embed],
     };
     if (cardBuffer) {

@@ -33,34 +33,26 @@ test('voice milestone reference falls back to tier text without a configured rol
   );
 });
 
-test('voice milestone announcements ping the achieved and next milestone roles', () => {
-  const payload = buildMilestoneMentionPayload(
-    '1532814715821097158',
-    { roleId: '111' },
-    { roleId: '222' },
-  );
+test('voice milestone announcement content mentions only the user', () => {
+  const payload = buildMilestoneMentionPayload('1532814715821097158');
 
-  assert.equal(payload.content, '<@1532814715821097158> <@&111> <@&222>');
+  assert.equal(payload.content, '<@1532814715821097158>');
   assert.deepEqual(payload.allowedMentions, {
     parse: [],
     users: ['1532814715821097158'],
-    roles: ['111', '222'],
   });
 });
 
-test('voice milestone test previews do not ping milestone roles', () => {
+test('voice milestone test previews do not ping anyone', () => {
   const payload = buildMilestoneMentionPayload(
     '1532814715821097158',
-    { roleId: '111' },
-    { roleId: '222' },
     { isTest: true },
   );
 
   assert.equal(payload.content, '🧪 Ini preview pengumuman pesan voice milestone');
   assert.deepEqual(payload.allowedMentions, {
     parse: [],
-    users: ['1532814715821097158'],
-    roles: [],
+    users: [],
   });
 });
 
