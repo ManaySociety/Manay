@@ -117,12 +117,28 @@ function normalizeUser(user = {}) {
   };
 }
 
-/** Normalise a provider "live" object. */
-function normalizeLive(live = {}) {
-  const isLive = live.isLive === true
-    || live.is_live === true
-    || live.status === 'live'
-    || live.status === 'LIVE';
+function parseLiveFlag(value) {
+  if (value === true || value === 1 || value === '1') return true;
+  if (value === false || value === 0 || value === '0') return false;
+  if (typeof value === 'string') {
+    const normalized = value.trim().toLowerCase();
+    if (normalized === 'true') return true;
+    if (normalized === 'false') return false;
+  }
+  return null;
+}
+
+/** Normalise a provider "live" object. Explicit offline signals win conflicts. */
+export function normalizeLive(live = {}) {
+  const status = String(live.status ?? live.liveStatus ?? live.live_status ?? '')
+    .trim()
+    .toLowerCase()
+    .replace(/[\s-]+/g, '_');
+  const offlineStatuses = new Set(['offline', 'ended', 'end', 'not_live', 'notlive', 'inactive', 'stopped', 'closed']);
+  const flags = [parseLiveFlag(live.isLive), parseLiveFlag(live.is_live)];
+  const isLive = !offlineStatuses.has(status)
+    && !flags.includes(false)
+    && (flags.includes(true) || status === 'live');
   return {
     isLive,
     id: live.id || live.roomId || live.room_id || null,
