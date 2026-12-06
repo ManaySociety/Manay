@@ -17,6 +17,23 @@ function videoUrl(username, video) {
   return `https://www.tiktok.com/@${username}/video/${video.videoId}`;
 }
 
+/**
+ * Whether the incoming live reading is a *different* stream than the one we
+ * have on record.
+ *
+ * The provider hands us a per-stream id (TikTok room id). When both the stored
+ * and the incoming ids are present and differ, the creator finished one stream
+ * and began another, even if our stored state still says "live" (e.g. the old
+ * stream has not been confirmed offline yet, or a broken "ended" edit left the
+ * state stuck). Without ids we cannot tell streams apart, so we fall back to
+ * "same stream" and keep the previous behaviour.
+ */
+export function isNewLiveStream(prev, data) {
+  const prevId = prev?.liveId == null ? null : String(prev.liveId);
+  const nextId = data?.liveId == null ? null : String(data.liveId);
+  return Boolean(prevId && nextId && prevId !== nextId);
+}
+
 function liveStateFrom(data, prev = {}) {
   return {
     isLive: true,
@@ -100,13 +117,21 @@ export async function checkTikTokSource(client, source, state) {
   if (liveResult.supported === false) {
     logger.debug?.(`[notify:tiktok] Live status unavailable for ${username}; keeping previous state.`);
   } else if (liveResult.isLive && liveResult.data) {
-    if (!prev.isLive) {
+    // Fire "live started" on the offline→live transition, and also when the
+    // provider reports a *different* stream id — a stream that began while our
+    // stored state still said "live" (quick restart inside the offline debounce
+    // window, or a stuck state). Using the stream id instead of the bare
+    // `isLive` flag is what stops those new streams from being swallowed.
+    const newStream = !prev.isLive || isNewLiveStream(prev, liveResult.data);
+    if (newStream) {
       events.push({ eventKey: 'tiktokLive', platform: 'tiktok', data: liveResult.data });
       // A new stream posts a fresh message; any old live message ref is stale.
       next.liveMessageId = null;
       next.liveChannelId = null;
     }
-    Object.assign(next, liveStateFrom(liveResult.data, prev));
+    // For a fresh stream start the start time/peak stats come from the new
+    // reading, not from the previous (ended or stale) stream.
+    Object.assign(next, liveStateFrom(liveResult.data, newStream ? {} : prev));
     next.pendingOffline = false;
   } else if (!liveResult.isLive && prev.isLive && prev.pendingOffline) {
     // Confirmed offline — the stream really ended. When we still know the live
