@@ -177,7 +177,9 @@ async function editExistingMessage(client, ref, embed) {
  * @returns {Promise<object|false>}  the sent/edited Discord message, or false on failure
  */
 export async function deliverEvent(client, guildId, config, event, { emojiStatus, force = false, channelId = null, message = null } = {}) {
-  if (!force && !isEventEnabled(config, event.eventKey)) {
+  // A live message must still be updated to "ended" even when standalone end
+  // notifications are disabled. This is a lifecycle update, not a new alert.
+  if (!force && !isEventEnabled(config, event.eventKey) && !event.editRef?.messageId) {
     return false;
   }
 
@@ -203,8 +205,9 @@ export async function deliverEvent(client, guildId, config, event, { emojiStatus
       return edited;
     }
     logger.warn(
-      `[notify] Guild ${guildId}: could not edit the original live message for ${event.eventKey}; sending a new one.`,
+      `[notify] Guild ${guildId}: could not edit the original live message for ${event.eventKey}; will retry.`,
     );
+    return false;
   }
 
   const targetChannelId = channelId || config.channelId;
@@ -264,13 +267,21 @@ export async function runGuildCheck(client, guildId, { emojiStatus } = {}) {
       if (!targetChannelId) continue;
       checked += 1;
       try {
+        const previousState = nextState.tiktok[source.username] || null;
         const result = await checkTikTokSource(client, source, nextState);
         if (result?.nextState) {
           nextState.tiktok[source.username] = result.nextState;
         }
         if (Array.isArray(result?.events)) {
           for (const event of result.events) {
-            pending.push({ sourceUsername: source.username, targetChannelId, sourceMessage: source.message ?? null, event });
+            pending.push({
+              sourceUsername: source.username,
+              targetChannelId,
+              sourceMessage: source.message ?? null,
+              event,
+              previousState: event.eventKey === 'tiktokEnded' ? previousState : null,
+              completedState: event.eventKey === 'tiktokEnded' ? result.nextState : null,
+            });
           }
         }
       } catch (error) {
@@ -279,17 +290,40 @@ export async function runGuildCheck(client, guildId, { emojiStatus } = {}) {
     }
   }
 
+  // Keep the live state and original message reference until Discord confirms
+  // the edit. If delivery fails or the process stops, the next poll retries it.
+  for (const item of pending) {
+    if (item.event.eventKey !== 'tiktokEnded' || !item.previousState?.isLive) continue;
+    const current = nextState.tiktok[item.sourceUsername] || {};
+    nextState.tiktok[item.sourceUsername] = {
+      ...current,
+      isLive: true,
+      pendingOffline: true,
+      liveStartedAt: item.previousState.liveStartedAt ?? item.previousState.startedAt ?? null,
+      liveId: item.previousState.liveId ?? null,
+      viewers: item.previousState.viewers ?? null,
+      peakViewers: item.previousState.peakViewers ?? null,
+      totalViewers: item.previousState.totalViewers ?? null,
+      liveMessageId: item.previousState.liveMessageId ?? null,
+      liveChannelId: item.previousState.liveChannelId ?? null,
+    };
+  }
+
   // Persist state BEFORE delivery so a failed send can never duplicate.
   await saveNotifyState(client, guildId, nextState);
 
   let delivered = 0;
   let refsChanged = false;
 
-  for (const { sourceUsername, targetChannelId, sourceMessage, event } of pending) {
+  for (const { sourceUsername, targetChannelId, sourceMessage, event, completedState } of pending) {
     // eslint-disable-next-line no-await-in-loop
     const sent = await deliverEvent(client, guildId, config, event, { emojiStatus, channelId: targetChannelId, message: sourceMessage });
     if (sent) {
       delivered += 1;
+      if (event.eventKey === 'tiktokEnded' && completedState) {
+        nextState.tiktok[sourceUsername] = completedState;
+        refsChanged = true;
+      }
       // Remember where the live alert landed so the "ended" alert can edit it.
       if (event.eventKey === 'tiktokLive' && sent.id) {
         const entry = nextState.tiktok[sourceUsername];
@@ -314,6 +348,15 @@ export async function runGuildCheck(client, guildId, { emojiStatus } = {}) {
       logger.warn(
         `[notify] Guild ${guildId}: live alert for @${sourceUsername} could not be delivered; will retry on the next check.`,
       );
+    } else if (
+      event.eventKey === 'tiktokEnded'
+      && completedState
+      && !isEventEnabled(config, event.eventKey)
+      && !event.editRef?.messageId
+    ) {
+      // No end alert was requested and there is no live message to update.
+      nextState.tiktok[sourceUsername] = completedState;
+      refsChanged = true;
     }
     if (pending.length > 1) await sleep(DISPATCH_GAP_MS);
   }

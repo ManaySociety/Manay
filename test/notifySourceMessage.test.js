@@ -58,6 +58,79 @@ test('per-streamer message is still prefix-joined with the mention', async () =>
   assert.deepEqual(msg.allowedMentions.parse, ['everyone']);
 });
 
+test('ended event edits the original live message without sending a new message', async () => {
+  const edits = [];
+  const sent = [];
+  const message = {
+    edit: async (payload) => {
+      edits.push(payload);
+      return { id: 'live-message', channelId: 'chan1' };
+    },
+  };
+  const channel = {
+    id: 'chan1',
+    send: async (payload) => {
+      sent.push(payload);
+      return { id: 'new-message', channelId: 'chan1' };
+    },
+    messages: { fetch: async () => message },
+  };
+  const client = {
+    user: { username: 'Manay' },
+    channels: { cache: new Map([['chan1', channel]]) },
+  };
+  const config = baseConfig();
+  config.events.tiktokEnded = false;
+
+  const result = await deliverEvent(
+    client,
+    'g1',
+    config,
+    {
+      eventKey: 'tiktokEnded',
+      platform: 'tiktok',
+      data: { username: 'x', name: 'X', endedAt: Date.now() },
+      editRef: { messageId: 'live-message', channelId: 'chan1' },
+    },
+  );
+
+  assert.equal(result.id, 'live-message');
+  assert.equal(edits.length, 1);
+  assert.equal(edits[0].embeds[0].fields[0].value.includes('STREAM ENDED'), true);
+  assert.deepEqual(edits[0].components, []);
+  assert.equal(sent.length, 0);
+});
+
+test('failed edit does not create a separate ended message', async () => {
+  const sent = [];
+  const channel = {
+    id: 'chan1',
+    send: async (payload) => {
+      sent.push(payload);
+      return { id: 'new-message', channelId: 'chan1' };
+    },
+    messages: { fetch: async () => null },
+  };
+  const client = {
+    user: { username: 'Manay' },
+    channels: { cache: new Map([['chan1', channel]]) },
+  };
+  const result = await deliverEvent(
+    client,
+    'g1',
+    baseConfig(),
+    {
+      eventKey: 'tiktokEnded',
+      platform: 'tiktok',
+      data: { username: 'x', name: 'X', endedAt: Date.now() },
+      editRef: { messageId: 'missing-message', channelId: 'chan1' },
+    },
+  );
+
+  assert.equal(result, false);
+  assert.equal(sent.length, 0);
+});
+
 test('normalizeSources keeps a non-empty message and drops an empty one', () => {
   const out = normalizeSources({
     tiktok: [
