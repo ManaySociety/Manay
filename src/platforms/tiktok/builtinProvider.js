@@ -283,8 +283,27 @@ function classifyError(error) {
   return 'unknown';
 }
 
+export function formatProviderErrorSources(error) {
+  const causes = error?.config?.requestErrs;
+  if (!Array.isArray(causes) || causes.length === 0) return '';
+
+  return causes
+    .map((cause) => {
+      const name = cause?.constructor?.name || 'Error';
+      const message = String(cause?.message || cause || 'unknown error')
+        .replace(/https?:\/\/[^\s?]+\?[^\s]+/gi, (url) => `${url.split('?')[0]}?[redacted]`)
+        .replace(/\b(Bearer)\s+\S+/gi, '$1 [redacted]')
+        .slice(0, 240);
+      return `${name}: ${message}`;
+    })
+    .join(' | ')
+    .slice(0, 900);
+}
+
 function logError(handle, kind, error) {
   const detail = error?.message || String(error) || 'unknown error';
+  const sourceDetails = formatProviderErrorSources(error);
+  const diagnostic = sourceDetails ? ` Sources: ${sourceDetails}.` : '';
   switch (kind) {
     case 'not_found':
       logger.warn(`[notify:tiktok] Creator @${handle} was not found on TikTok (${detail}).`);
@@ -306,8 +325,8 @@ function logError(handle, kind, error) {
       break;
     case 'protocol':
       logger.error(
-        `[notify:tiktok] TikTok could not be read for @${handle} — all sources failed (${detail}). ` +
-          'TikTok may have changed its protocol; run `npm i tiktok-live-connector@latest`.',
+        `[notify:tiktok] TikTok could not be read for @${handle} — all sources failed (${detail}).${diagnostic} ` +
+          'Check per-source errors; if TikTok blocks the server, configure a reachable HTTPS_PROXY or an external TIKTOK_PROVIDER_URL.',
       );
       break;
     case 'network':
