@@ -11,7 +11,7 @@ const UNDO_WINDOW_MS = 5 * 60 * 1000;
 export default {
     data: new SlashCommandBuilder()
         .setName('use')
-        .setDescription('Use a consumable item from your inventory')
+        .setDescription('Gunakan item konsumtif dari inventori')
         .addStringOption(option =>
             option
                 .setName('item_id')

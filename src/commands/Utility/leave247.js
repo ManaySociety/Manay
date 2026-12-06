@@ -11,7 +11,7 @@ import { disableVoice247 } from '../../services/voice247Service.js';
 export default {
     data: new SlashCommandBuilder()
         .setName('leave247')
-        .setDescription('Stop the 24/7 voice connection and disable auto-rejoin.')
+        .setDescription('Hentikan koneksi voice 24/7 dan nonaktifkan auto-rejoin.')
         .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild)
         .setDMPermission(false),
 

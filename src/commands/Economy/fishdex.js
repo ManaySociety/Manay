@@ -96,7 +96,7 @@ function makeComponents(selectedRarity, customIdPrefix, disabled = false) {
 export default {
     data: new SlashCommandBuilder()
         .setName('fishdex')
-        .setDescription('View your fish index or another user\'s')
+        .setDescription('Lihat indeks ikan kamu atau pengguna lain')
         .addUserOption(option =>
             option
                 .setName('user')

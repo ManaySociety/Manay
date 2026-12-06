@@ -19,7 +19,7 @@ export { calculationContexts };
 export default {
     data: new SlashCommandBuilder()
         .setName("calculate")
-        .setDescription("Evaluate a mathematical expression")
+        .setDescription("Hitung ekspresi matematika")
         .addStringOption((option) =>
             option
                 .setName("expression")

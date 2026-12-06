@@ -23,7 +23,7 @@ export default {
     .addSubcommand((subcommand) =>
       subcommand
         .setName('setup')
-        .setDescription('Start a counting game in a text channel')
+        .setDescription('Mulai game menghitung di channel teks')
         .addChannelOption((option) =>
           option
             .setName('channel')
@@ -40,15 +40,15 @@ export default {
         ),
     )
     .addSubcommand((subcommand) =>
-      subcommand.setName('disable').setDescription('Disable the counting game for this server'),
+      subcommand.setName('disable').setDescription('Nonaktifkan game menghitung di server ini'),
     )
     .addSubcommand((subcommand) =>
-      subcommand.setName('status').setDescription('View current counting game status'),
+      subcommand.setName('status').setDescription('Lihat status game menghitung saat ini'),
     )
     .addSubcommand((subcommand) =>
       subcommand
         .setName('reset')
-        .setDescription('Reset the current counting sequence')
+        .setDescription('Reset urutan menghitung saat ini')
         .addIntegerOption((option) =>
           option
             .setName('start')
@@ -57,7 +57,7 @@ export default {
         ),
     )
     .addSubcommand((subcommand) =>
-      subcommand.setName('leaderboard').setDescription('Show the counting game leaderboard'),
+      subcommand.setName('leaderboard').setDescription('Tampilkan papan peringkat game menghitung'),
     ),
   category: 'Fun',
 

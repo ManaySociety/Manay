@@ -402,7 +402,7 @@ export default {
   slashOnly: true,
   data: new SlashCommandBuilder()
     .setName('setupserver')
-    .setDescription('Build a complete server structure from a premium template')
+    .setDescription('Bangun struktur server lengkap dari template premium')
     .setDefaultMemberPermissions(PermissionFlagsBits.Administrator)
     .setDMPermission(false),
   category: 'Setup',

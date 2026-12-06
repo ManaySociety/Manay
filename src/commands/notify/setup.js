@@ -22,7 +22,7 @@ export default {
   // "setup" thanks to __groupSubcommandName (honored by commandGroupLoader).
   data: new SlashCommandBuilder()
     .setName('notifysetup')
-    .setDescription('Set up the TikTok notification system for this server.')
+    .setDescription('Siapkan sistem notifikasi TikTok untuk server ini.')
     .addChannelOption((option) =>
       option
         .setName('channel')

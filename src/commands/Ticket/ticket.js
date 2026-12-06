@@ -18,7 +18,7 @@ export default {
             subcommand
                 .setName("setup")
                 .setDescription(
-                    "Sets up the ticket creation panel in a specified channel.",
+                    "Siapkan panel pembuatan tiket di channel tertentu.",
                 )
                 .addChannelOption((option) =>
                     option
@@ -95,7 +95,7 @@ export default {
         .addSubcommand((subcommand) =>
             subcommand
                 .setName("dashboard")
-                .setDescription("Open the interactive ticket system dashboard"),
+                .setDescription("Buka dashboard sistem tiket interaktif"),
         ),
     category: "ticket",
 

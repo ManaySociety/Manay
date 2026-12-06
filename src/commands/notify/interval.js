@@ -12,7 +12,7 @@ import { logger } from '../../utils/logger.js';
 export default {
   data: new SlashCommandBuilder()
     .setName('interval')
-    .setDescription('Set how often the monitor checks for new activity.')
+    .setDescription('Atur seberapa sering monitor memeriksa aktivitas baru.')
     .addStringOption((option) =>
       option
         .setName('value')

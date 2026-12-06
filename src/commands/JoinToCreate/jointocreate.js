@@ -20,12 +20,12 @@ export default {
         .addSubcommand((subcommand) =>
             subcommand
                 .setName("panel")
-                .setDescription("Post the temporary voice control panel in this channel.")
+                .setDescription("Kirim panel kontrol voice sementara di channel ini.")
         )
         .addSubcommand((subcommand) =>
             subcommand
                 .setName("setup")
-                .setDescription("Set the voice channel that creates a temporary room when joined.")
+                .setDescription("Atur voice channel yang membuat room sementara saat dimasuki.")
                 .addChannelOption((option) =>
                     option
                         .setName("channel")

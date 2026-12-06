@@ -42,7 +42,7 @@ export default {
         .addSubcommand((subcommand) =>
             subcommand
                 .setName("submit")
-                .setDescription("Submit an application for a role")
+                .setDescription("Kirim pendaftaran untuk sebuah role")
                 .addStringOption((option) =>
                     option
                         .setName("application")
@@ -54,7 +54,7 @@ export default {
         .addSubcommand((subcommand) =>
             subcommand
                 .setName("status")
-                .setDescription("Check the status of your application")
+                .setDescription("Cek status pendaftaranmu")
                 .addStringOption((option) =>
                     option
                         .setName("id")
@@ -65,7 +65,7 @@ export default {
         .addSubcommand((subcommand) =>
             subcommand
                 .setName("list")
-                .setDescription("List available applications to apply for"),
+                .setDescription("Lihat pendaftaran yang tersedia"),
         ),
 
     category: "Community",

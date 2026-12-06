@@ -26,7 +26,7 @@ function formatTikTok(entries, defaultChannelId) {
 export default {
   data: new SlashCommandBuilder()
     .setName('list')
-    .setDescription('List all monitored TikTok accounts.')
+    .setDescription('Lihat semua akun TikTok yang dipantau.')
     .setDMPermission(false),
 
   async execute(interaction, guildConfig, client) {

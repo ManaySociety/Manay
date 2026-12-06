@@ -462,15 +462,15 @@ export default {
         .addSubcommand((subcommand) =>
             subcommand
                 .setName('setup')
-                .setDescription('Load the Manay Society milestone ladder and enable tracking'))
+                .setDescription('Muat tangga milestone Manay Society dan aktifkan pelacakan'))
         .addSubcommand((subcommand) =>
             subcommand
                 .setName('createroles')
-                .setDescription('Automatically create and assign roles for every milestone tier'))
+                .setDescription('Buat dan tetapkan role otomatis untuk setiap tier milestone'))
         .addSubcommand((subcommand) =>
             subcommand
                 .setName('setrole')
-                .setDescription('Assign a role to a voice milestone tier')
+                .setDescription('Tetapkan role untuk tier milestone voice')
                 .addIntegerOption((option) =>
                     option
                         .setName('hours')
@@ -492,7 +492,7 @@ export default {
         .addSubcommand((subcommand) =>
             subcommand
                 .setName('setchannel')
-                .setDescription('Set or disable the public milestone announcement channel')
+                .setDescription('Atur atau nonaktifkan channel pengumuman milestone publik')
                 .addChannelOption((option) =>
                     option
                         .setName('channel')
@@ -502,7 +502,7 @@ export default {
         .addSubcommand((subcommand) =>
             subcommand
                 .setName('test')
-                .setDescription('Send a preview announcement without changing voice time or roles')
+                .setDescription('Kirim pratinjau pengumuman tanpa mengubah waktu voice atau role')
                 .addIntegerOption((option) => {
                     option
                         .setName('hours')
@@ -525,7 +525,7 @@ export default {
         .addSubcommand((subcommand) =>
             subcommand
                 .setName('remove')
-                .setDescription('Remove a voice milestone tier')
+                .setDescription('Hapus tier milestone voice')
                 .addIntegerOption((option) =>
                     option
                         .setName('hours')
@@ -536,11 +536,11 @@ export default {
         .addSubcommand((subcommand) =>
             subcommand
                 .setName('list')
-                .setDescription('List all voice milestone tiers'))
+                .setDescription('Lihat semua tier milestone voice'))
         .addSubcommand((subcommand) =>
             subcommand
                 .setName('toggle')
-                .setDescription('Enable or disable voice milestone tracking')
+                .setDescription('Aktif/nonaktifkan pelacakan milestone voice')
                 .addBooleanOption((option) =>
                     option
                         .setName('enabled')
@@ -549,7 +549,7 @@ export default {
         .addSubcommand((subcommand) =>
             subcommand
                 .setName('progress')
-                .setDescription('Show voice milestone progress for you or another member')
+                .setDescription('Tampilkan progres milestone voice kamu atau member lain')
                 .addUserOption((option) =>
                     option
                         .setName('user')
@@ -558,7 +558,7 @@ export default {
         .addSubcommand((subcommand) =>
             subcommand
                 .setName('recheck')
-                .setDescription('Re-apply milestone roles based on recorded time')
+                .setDescription('Tetapkan ulang role milestone berdasarkan waktu tercatat')
                 .addUserOption((option) =>
                     option
                         .setName('user')
@@ -567,7 +567,7 @@ export default {
         .addSubcommand((subcommand) =>
             subcommand
                 .setName('reset')
-                .setDescription('Reset the tracked voice time for a member')
+                .setDescription('Reset waktu voice tercatat untuk member')
                 .addUserOption((option) =>
                     option
                         .setName('user')
@@ -576,7 +576,7 @@ export default {
         .addSubcommand((subcommand) =>
             subcommand
                 .setName('leaderboard')
-                .setDescription('Set up or disable the live Top Voice message')
+                .setDescription('Siapkan atau nonaktifkan pesan Top Voice langsung')
                 .addChannelOption((option) =>
                     option
                         .setName('channel')

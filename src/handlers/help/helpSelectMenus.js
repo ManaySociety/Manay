@@ -27,7 +27,7 @@ export function buildHelpEntries(command, category) {
     }
 
     const baseName = commandData.name;
-    const baseDescription = commandData.description || "No description";
+    const baseDescription = commandData.description || "Tidak ada deskripsi";
     const options = commandData.options || [];
 
     const entries = [];
@@ -97,7 +97,7 @@ export function formatHelpCommandLine(command, registeredCommand = null, { inclu
     const mention = registeredCommand?.id
         ? `</${command.displayName}:${registeredCommand.id}>`
         : `\`/${command.displayName}\``;
-    const description = String(command.description || 'No description provided.')
+    const description = String(command.description || 'Tidak ada deskripsi.')
         .replace(/\s+/g, ' ')
         .slice(0, 180);
 
@@ -154,7 +154,7 @@ async function createCategoryCommandsMenu(category, client, viewerId = null) {
     if (OWNER_CATEGORIES.has(category.toLowerCase()) && !isBotOwner(viewerId)) {
         const backButton = createButton(
             BACK_BUTTON_ID,
-            "Back",
+            "Kembali",
             "primary",
             "⬅️",
             false,
@@ -162,8 +162,8 @@ async function createCategoryCommandsMenu(category, client, viewerId = null) {
 
         return {
             embeds: [createEmbed({
-                title: "🔒 Owner Commands",
-                description: "This category is only available to the bot owner.",
+                title: "🔒 Command Owner",
+                description: "Kategori ini hanya tersedia untuk owner bot.",
             })],
             components: [new ActionRowBuilder().addComponents(backButton, createHelpCloseButton())],
         };
@@ -198,10 +198,10 @@ async function createCategoryCommandsMenu(category, client, viewerId = null) {
     }
 
     const embed = createEmbed({
-        title: `${icon} ${categoryName} Commands`,
+        title: `${icon} Command ${categoryName}`,
         description: categoryCommands.length > 0
-            ? `Click any command mention below to use it.`
-            : `No commands found in the **${categoryName}** category.`
+            ? `Klik mention command di bawah untuk menggunakannya.`
+            : `Tidak ada command di kategori **${categoryName}**.`
     });
 
     if (categoryCommands.length > 0) {
@@ -218,7 +218,7 @@ async function createCategoryCommandsMenu(category, client, viewerId = null) {
         const maxLength = 1000;
         if (commandMentions.length <= maxLength) {
             embed.addFields({
-                name: "Commands",
+                name: "Command",
                 value: commandMentions,
                 inline: false,
             });
@@ -239,7 +239,7 @@ async function createCategoryCommandsMenu(category, client, viewerId = null) {
 
             chunks.forEach((chunk, index) => {
                 embed.addFields({
-                    name: `Commands (Part ${index + 1})`,
+                    name: `Command (Bagian ${index + 1})`,
                     value: chunk,
                     inline: false,
                 });
@@ -247,11 +247,11 @@ async function createCategoryCommandsMenu(category, client, viewerId = null) {
         }
     }
 
-    embed.setFooter({ text: `Category Page 1 · ${FOOTER_TEXT}` });
+    embed.setFooter({ text: `Halaman Kategori 1 · ${FOOTER_TEXT}` });
 
     const backButton = createButton(
         BACK_BUTTON_ID,
-        "Back",
+        "Kembali",
         "primary",
         "⬅️",
         false,
@@ -313,13 +313,13 @@ export async function createAllCommandsMenu(page = 1, client, viewerId = null) {
     const pageCommands = allCommands.slice(startIndex, endIndex);
 
     const embed = createEmbed({
-        title: "📋 All Commands",
+        title: "📋 Semua Command",
         description: allCommands.length > 0
             ? ''
-            : 'No commands are currently available.',
+            : 'Belum ada command yang tersedia.',
     });
 
-    embed.setFooter({ text: `Page ${currentPage} of ${totalPages} · ${FOOTER_TEXT}` });
+    embed.setFooter({ text: `Halaman ${currentPage} dari ${totalPages} · ${FOOTER_TEXT}` });
 
     if (pageCommands.length > 0) {
         const categoryGroups = groupHelpEntriesByCategory(pageCommands);
@@ -349,7 +349,7 @@ export async function createAllCommandsMenu(page = 1, client, viewerId = null) {
 
     const backButton = createButton(
         BACK_BUTTON_ID,
-        "Back",
+        "Kembali",
         "primary",
         "⬅️",
         false,

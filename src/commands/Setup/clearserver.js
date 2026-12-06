@@ -290,7 +290,7 @@ export default {
   slashOnly: true,
   data: new SlashCommandBuilder()
     .setName('clearserver')
-    .setDescription('Delete all channels but keep one (destructive)')
+    .setDescription('Hapus semua channel kecuali satu (destruktif)')
     .setDefaultMemberPermissions(PermissionFlagsBits.Administrator)
     .setDMPermission(false),
   category: 'Setup',

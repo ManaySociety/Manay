@@ -12,7 +12,7 @@ export default {
     .addSubcommand((subcommand) =>
       subcommand
         .setName('leaderboard')
-        .setDescription('Set up or disable the live Top Chat board')
+        .setDescription('Siapkan atau nonaktifkan papan Top Chat langsung')
         .addChannelOption((option) =>
           option
             .setName('channel')

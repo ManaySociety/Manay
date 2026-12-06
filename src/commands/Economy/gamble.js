@@ -13,7 +13,7 @@ const GAMBLE_COOLDOWN = 5 * 60 * 1000;
 export default {
     data: new SlashCommandBuilder()
         .setName('gamble')
-        .setDescription('Gamble your money for a chance to win more')
+        .setDescription('Pertaruhkan uangmu untuk peluang menang lebih banyak')
         .addIntegerOption(option =>
             option
                 .setName('amount')

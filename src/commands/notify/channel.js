@@ -21,7 +21,7 @@ import { logger } from '../../utils/logger.js';
 export default {
   data: new SlashCommandBuilder()
     .setName('channel')
-    .setDescription('Set the notification channel (guild default or per streamer).')
+    .setDescription('Atur channel notifikasi (default server atau per streamer).')
     .addChannelOption((option) =>
       option
         .setName('channel')

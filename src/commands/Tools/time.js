@@ -6,7 +6,7 @@ import { InteractionHelper } from '../../utils/interactionHelper.js';
 export default {
     data: new SlashCommandBuilder()
         .setName('time')
-        .setDescription('Get the current time in different timezones')
+        .setDescription('Lihat waktu saat ini di berbagai zona waktu')
         .addStringOption(option =>
             option.setName('timezone')
                 .setDescription('The timezone to display (e.g., UTC, America/New_York)')

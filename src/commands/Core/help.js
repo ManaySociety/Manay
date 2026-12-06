@@ -35,7 +35,7 @@ export async function createInitialHelpMenu(client, viewerId = null) {
         const icon = getCategoryIcon(category);
         return {
             label: `${icon} ${categoryName}`,
-            description: `Browse ${categoryName} commands`,
+            description: `Jelajahi command ${categoryName}`,
             value: category,
         };
     });
@@ -48,16 +48,16 @@ export async function createInitialHelpMenu(client, viewerId = null) {
         thumbnail: client?.user?.displayAvatarURL?.({ size: 1024 }),
         fields: [
             {
-                name: '🚀 Getting Started',
+                name: '🚀 Memulai',
                 value: [
                     '**1** Konfigurasi - Jalankan `/configwizard` untuk mengatur server ini',
                     '**2** Pilih Fitur - Gunakan `/commands dashboard` untuk mengaktifkan atau menonaktifkan perintah',
-                    '**3** Jelajahi - Pilih kategori atau **📋 All Commands** di bawah ini',
+                    '**3** Jelajahi - Pilih kategori atau **📋 Semua Command** di bawah ini',
                 ].join('\n'),
                 inline: false,
             },
             {
-                name: 'ℹ️ How It Works',
+                name: 'ℹ️ Cara Kerja',
                 value: [
                     '• Perintah dikelompokkan berdasarkan fitur dan dilengkapi dengan penjelasan cara penggunaannya',
                     
@@ -70,22 +70,22 @@ export async function createInitialHelpMenu(client, viewerId = null) {
         ],
     });
 
-    embed.setFooter({ text: "Page 1 · Made with cinta" });
+    embed.setFooter({ text: "Halaman 1 · Made with cinta" });
 
     const supportButton = new ButtonBuilder()
-        .setLabel("✍🏼 Support Server")
+        .setLabel("✍🏼 Server Dukungan")
         .setURL("https://discord.gg/wmxB2qgUBQ")
         .setStyle(ButtonStyle.Link);
 
     const allCommandsButton = new ButtonBuilder()
         .setCustomId(ALL_COMMANDS_ID)
-        .setLabel("All Commands")
+        .setLabel("Semua Command")
         .setEmoji("📋")
         .setStyle(ButtonStyle.Primary);
 
     const selectRow = createSelectMenu(
         CATEGORY_SELECT_ID,
-        "Select a category to view commands",
+        "Pilih kategori untuk melihat command",
         options,
     );
 
@@ -105,7 +105,7 @@ export default {
     slashOnly: true,
     data: new SlashCommandBuilder()
         .setName("help")
-        .setDescription("Displays the help menu with all available commands"),
+        .setDescription("Tampilkan menu bantuan dengan semua command yang tersedia"),
 
     async execute(interaction, guildConfig, client) {
         const deferred = await InteractionHelper.safeDefer(interaction);

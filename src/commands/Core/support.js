@@ -7,7 +7,7 @@ const SUPPORT_SERVER_URL = "https://discord.gg/wmxB2qgUBQ";
 export default {
     data: new SlashCommandBuilder()
     .setName("support")
-    .setDescription("Get link to the support server"),
+    .setDescription("Dapatkan tautan ke server dukungan"),
 
   async execute(interaction) {
     try {

@@ -11,7 +11,7 @@ import { logger } from '../../utils/logger.js';
 export default {
   data: new SlashCommandBuilder()
     .setName('remove')
-    .setDescription('Remove an account from the monitor list.')
+    .setDescription('Hapus akun dari daftar pantau.')
     .addStringOption((option) =>
       option
         .setName('platform')

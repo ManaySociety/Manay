@@ -22,7 +22,7 @@ const REQUIRED_VOICE_PERMISSIONS = [
 export default {
     data: new SlashCommandBuilder()
         .setName('join247')
-        .setDescription('Keep the bot connected to your voice channel 24/7.')
+        .setDescription('Jaga bot tetap terhubung ke voice channel 24/7.')
         .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild)
         .setDMPermission(false),
 

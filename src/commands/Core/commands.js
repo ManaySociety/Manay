@@ -55,12 +55,12 @@ export default {
     .addSubcommand((subcommand) =>
       subcommand
         .setName('dashboard')
-        .setDescription('Open the interactive command access dashboard'),
+        .setDescription('Buka dashboard akses command interaktif'),
     )
     .addSubcommand((subcommand) =>
       subcommand
         .setName('disable')
-        .setDescription('Disable a command or entire category')
+        .setDescription('Nonaktifkan sebuah command atau seluruh kategori')
         .addStringOption((option) =>
           option
             .setName('scope')
@@ -82,7 +82,7 @@ export default {
     .addSubcommand((subcommand) =>
       subcommand
         .setName('enable')
-        .setDescription('Enable a command or entire category')
+        .setDescription('Aktifkan sebuah command atau seluruh kategori')
         .addStringOption((option) =>
           option
             .setName('scope')

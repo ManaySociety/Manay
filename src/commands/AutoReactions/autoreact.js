@@ -48,7 +48,7 @@ export default {
         .addSubcommand((subcommand) =>
             subcommand
                 .setName('add')
-                .setDescription('Add an auto reaction rule')
+                .setDescription('Tambahkan aturan auto reaction')
                 .addStringOption((option) =>
                     option
                         .setName('emojis')
@@ -73,7 +73,7 @@ export default {
         .addSubcommand((subcommand) =>
             subcommand
                 .setName('remove')
-                .setDescription('Remove an auto reaction rule by its ID')
+                .setDescription('Hapus aturan auto reaction berdasarkan ID-nya')
                 .addStringOption((option) =>
                     option
                         .setName('id')
@@ -84,7 +84,7 @@ export default {
         .addSubcommand((subcommand) =>
             subcommand
                 .setName('toggle')
-                .setDescription('Enable or disable an auto reaction rule')
+                .setDescription('Aktif/nonaktifkan aturan auto reaction')
                 .addStringOption((option) =>
                     option
                         .setName('id')
@@ -95,12 +95,12 @@ export default {
         .addSubcommand((subcommand) =>
             subcommand
                 .setName('list')
-                .setDescription('List all auto reaction rules in this server'),
+                .setDescription('Lihat semua aturan auto reaction di server ini'),
         )
         .addSubcommand((subcommand) =>
             subcommand
                 .setName('clear')
-                .setDescription('Remove every auto reaction rule in this server'),
+                .setDescription('Hapus semua aturan auto reaction di server ini'),
         )
         .setDefaultMemberPermissions(PermissionFlagsBits.ManageMessages)
         .setDMPermission(false),

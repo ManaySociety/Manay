@@ -22,7 +22,7 @@ export default {
         .addSubcommand(subcommand =>
             subcommand
                 .setName("setup")
-                .setDescription("Set up automatic verification")
+                .setDescription("Siapkan verifikasi otomatis")
                 .addRoleOption(option =>
                     option
                         .setName("role")
@@ -51,7 +51,7 @@ export default {
         .addSubcommand(subcommand =>
             subcommand
                 .setName("dashboard")
-                .setDescription("Open the auto-verification dashboard for customization")
+                .setDescription("Buka dashboard auto-verifikasi untuk kustomisasi")
         ),
 
     async execute(interaction, config, client) {

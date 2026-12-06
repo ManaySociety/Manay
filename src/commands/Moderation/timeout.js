@@ -18,7 +18,7 @@ const durationChoices = [
 export default {
     data: new SlashCommandBuilder()
         .setName("timeout")
-        .setDescription("Timeout a user for a specific duration.")
+        .setDescription("Timeout pengguna selama durasi tertentu.")
         .addUserOption((option) =>
             option
                 .setName("target")

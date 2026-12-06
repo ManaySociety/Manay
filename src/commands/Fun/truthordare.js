@@ -10,7 +10,7 @@ import {
 export default {
   data: new SlashCommandBuilder()
     .setName('truthordare')
-    .setDescription('Play Truth or Dare — get a random Truth question or Dare challenge.')
+    .setDescription('Main Truth or Dare — dapat pertanyaan Truth atau tantangan Dare acak.')
     .addStringOption((option) =>
       option
         .setName('type')

@@ -86,7 +86,7 @@ export default {
         .addSubcommand((subcommand) =>
             subcommand
                 .setName("info")
-                .setDescription("Show detailed information about a user")
+                .setDescription("Tampilkan informasi detail tentang pengguna")
                 .addUserOption((option) =>
                     option
                         .setName("target")
@@ -95,7 +95,7 @@ export default {
         .addSubcommand((subcommand) =>
             subcommand
                 .setName("avatar")
-                .setDescription("Display a user's avatar image")
+                .setDescription("Tampilkan gambar avatar pengguna")
                 .addUserOption((option) =>
                     option
                         .setName("target")

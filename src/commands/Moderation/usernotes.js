@@ -14,7 +14,7 @@ export default {
         .addSubcommand(subcommand =>
             subcommand
                 .setName("add")
-                .setDescription("Add a note to a user")
+                .setDescription("Tambahkan catatan untuk pengguna")
                 .addUserOption(option =>
                     option
                         .setName("target")
@@ -43,7 +43,7 @@ export default {
         .addSubcommand(subcommand =>
             subcommand
                 .setName("view")
-                .setDescription("View notes for a user")
+                .setDescription("Lihat catatan pengguna")
                 .addUserOption(option =>
                     option
                         .setName("target")
@@ -54,7 +54,7 @@ export default {
         .addSubcommand(subcommand =>
             subcommand
                 .setName("remove")
-                .setDescription("Remove a specific note from a user")
+                .setDescription("Hapus catatan tertentu dari pengguna")
                 .addUserOption(option =>
                     option
                         .setName("target")
@@ -72,7 +72,7 @@ export default {
         .addSubcommand(subcommand =>
             subcommand
                 .setName("clear")
-                .setDescription("Clear all notes for a user")
+                .setDescription("Hapus semua catatan pengguna")
                 .addUserOption(option =>
                     option
                         .setName("target")

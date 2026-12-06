@@ -8,7 +8,7 @@ export default {
     slashOnly: true,
     data: new SlashCommandBuilder()
         .setName('wipedata')
-        .setDescription('Delete all your personal data from the bot (irreversible)'),
+        .setDescription('Hapus semua data pribadimu dari bot (tidak bisa dibatalkan)'),
 
     async execute(interaction, guildConfig, client) {
         const warningMessage = 

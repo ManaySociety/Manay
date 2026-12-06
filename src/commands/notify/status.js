@@ -21,7 +21,7 @@ import { guardNotify, defer, replyEmbed, boolBadge } from '../../utils/notifyCom
 export default {
   data: new SlashCommandBuilder()
     .setName('status')
-    .setDescription('Show the monitoring status and configuration.')
+    .setDescription('Tampilkan status dan konfigurasi pemantauan.')
     .setDMPermission(false),
 
   async execute(interaction, guildConfig, client) {

@@ -57,7 +57,7 @@ export default {
         .addSubcommand((subcommand) =>
             subcommand
                 .setName('set')
-                .setDescription('Set or update the sticky message for a channel')
+                .setDescription('Atur atau perbarui pesan sticky untuk sebuah channel')
                 .addStringOption((option) =>
                     option
                         .setName('message')
@@ -70,19 +70,19 @@ export default {
         .addSubcommand((subcommand) =>
             subcommand
                 .setName('remove')
-                .setDescription('Remove the sticky message from a channel')
+                .setDescription('Hapus pesan sticky dari sebuah channel')
                 .addChannelOption(buildChannelOption),
         )
         .addSubcommand((subcommand) =>
             subcommand
                 .setName('toggle')
-                .setDescription('Enable or disable the sticky message in a channel')
+                .setDescription('Aktif/nonaktifkan pesan sticky di sebuah channel')
                 .addChannelOption(buildChannelOption),
         )
         .addSubcommand((subcommand) =>
             subcommand
                 .setName('list')
-                .setDescription('List all sticky messages in this server'),
+                .setDescription('Lihat semua pesan sticky di server ini'),
         )
         .setDefaultMemberPermissions(PermissionFlagsBits.ManageMessages)
         .setDMPermission(false),

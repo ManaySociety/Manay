@@ -204,7 +204,7 @@ export default {
         .addSubcommand((subcommand) =>
             subcommand
                 .setName('create')
-                .setDescription('Create a new AutoMod rule.')
+                .setDescription('Buat aturan AutoMod baru.')
                 .addStringOption((option) =>
                     option
                         .setName('type')
@@ -260,12 +260,12 @@ export default {
         .addSubcommand((subcommand) =>
             subcommand
                 .setName('list')
-                .setDescription('List the AutoMod rules configured on this server.'),
+                .setDescription('Lihat aturan AutoMod yang dikonfigurasi di server ini.'),
         )
         .addSubcommand((subcommand) =>
             subcommand
                 .setName('remove')
-                .setDescription('Delete an AutoMod rule by name or ID.')
+                .setDescription('Hapus aturan AutoMod berdasarkan nama atau ID.')
                 .addStringOption((option) =>
                     option
                         .setName('rule')

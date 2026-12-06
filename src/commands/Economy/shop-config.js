@@ -9,7 +9,7 @@ export default {
         .addSubcommand(subcommand =>
             subcommand
                 .setName('setrole')
-                .setDescription('Set the Discord role granted when the Premium Role shop item is purchased.')
+                .setDescription('Atur role Discord yang diberikan saat item toko Premium Role dibeli.')
                 .addRoleOption(option =>
                     option
                         .setName('role')
@@ -20,7 +20,7 @@ export default {
         .addSubcommand(subcommand =>
             subcommand
                 .setName('setrole-plus')
-                .setDescription('Set the Discord role granted when the Premium Role+ shop item is purchased.')
+                .setDescription('Atur role Discord yang diberikan saat item toko Premium Role+ dibeli.')
                 .addRoleOption(option =>
                     option
                         .setName('role')

@@ -32,7 +32,7 @@ function resolveTargetChannel(interaction) {
 export default {
     data: new SlashCommandBuilder()
         .setName('say')
-        .setDescription('Send a plain message as the bot')
+        .setDescription('Kirim pesan biasa sebagai bot')
         .addStringOption((option) =>
             option
                 .setName('message')

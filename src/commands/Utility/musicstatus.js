@@ -107,12 +107,12 @@ export default {
         .addSubcommand(sub =>
             sub
                 .setName('view')
-                .setDescription('Show the status of all registered music bots.'),
+                .setDescription('Tampilkan status semua bot musik yang terdaftar.'),
         )
         .addSubcommand(sub =>
             sub
                 .setName('add')
-                .setDescription('Add a music bot to a group.')
+                .setDescription('Tambahkan bot musik ke sebuah grup.')
                 .addUserOption(opt =>
                     opt
                         .setName('bot')
@@ -129,7 +129,7 @@ export default {
         .addSubcommand(sub =>
             sub
                 .setName('remove')
-                .setDescription('Remove a music bot from a group.')
+                .setDescription('Hapus bot musik dari sebuah grup.')
                 .addUserOption(opt =>
                     opt
                         .setName('bot')
@@ -150,7 +150,7 @@ export default {
                 .addSubcommand(sub =>
                     sub
                         .setName('add')
-                        .setDescription('Create a new music bot group.')
+                        .setDescription('Buat grup bot musik baru.')
                         .addStringOption(opt =>
                             opt
                                 .setName('name')
@@ -161,7 +161,7 @@ export default {
                 .addSubcommand(sub =>
                     sub
                         .setName('remove')
-                        .setDescription('Delete a music bot group.')
+                        .setDescription('Hapus grup bot musik.')
                         .addStringOption(opt =>
                             opt
                                 .setName('name')
@@ -172,7 +172,7 @@ export default {
                 .addSubcommand(sub =>
                     sub
                         .setName('edit')
-                        .setDescription('Rename a music bot group.')
+                        .setDescription('Ganti nama grup bot musik.')
                         .addStringOption(opt =>
                             opt
                                 .setName('name')
@@ -189,7 +189,7 @@ export default {
                 .addSubcommand(sub =>
                     sub
                         .setName('list')
-                        .setDescription('Show the list of groups and the bots in them.'),
+                        .setDescription('Tampilkan daftar grup beserta bot di dalamnya.'),
                 ),
         )
         .addSubcommandGroup(group =>
@@ -199,12 +199,12 @@ export default {
                 .addSubcommand(sub =>
                     sub
                         .setName('start')
-                        .setDescription('Post an auto-refreshing music bot status to this channel.'),
+                        .setDescription('Kirim status bot musik yang diperbarui otomatis ke channel ini.'),
                 )
                 .addSubcommand(sub =>
                     sub
                         .setName('stop')
-                        .setDescription('Stop auto-refreshing the music bot status.'),
+                        .setDescription('Hentikan pembaruan otomatis status bot musik.'),
                 ),
         ),
 

@@ -24,7 +24,7 @@
 export const commandGroups = [
   {
     name: 'economy',
-    description: 'Server economy — coins, shop, jobs, gambling and leaderboards',
+    description: 'Ekonomi server — coin, shop, pekerjaan, judi, dan papan peringkat',
     base: 'economy', // sudah punya subcommand "dashboard"
     members: [
       'balance', 'beg', 'buy', 'crime', 'daily', 'deposit', 'eleaderboard',
@@ -35,7 +35,7 @@ export const commandGroups = [
   },
   {
     name: 'mod',
-    description: 'Moderation tools — bans, kicks, warnings, purge and automod',
+    description: 'Alat moderasi — ban, kick, peringatan, purge, dan automod',
     members: [
       'ban', 'kick', 'unban', 'timeout', 'untimeout', 'warn', 'warnings',
       'cases', 'purge', 'lock', 'unlock', 'say', 'dm', 'massban', 'masskick',
@@ -44,52 +44,52 @@ export const commandGroups = [
   },
   {
     name: 'utility',
-    description: 'Utility tools — user/server info, weather and reports',
+    description: 'Alat utilitas — info pengguna/server, cuaca, dan laporan',
     members: ['firstmsg', 'serverinfo', 'weather', 'wipedata', 'userinfo', 'report'],
   },
   {
     name: 'tools',
-    description: 'Everyday tools — calculator, time, countdown and embed builder',
+    description: 'Alat sehari-hari — kalkulator, waktu, hitung mundur, dan pembuat embed',
     members: ['calculate', 'countdown', 'embedbuilder', 'time'],
   },
   {
     name: 'fun',
-    description: 'Fun & games — counting, guess the image and truth or dare',
+    description: 'Hiburan & game — menghitung, tebak gambar, dan truth or dare',
     members: ['count', 'tebakgambar', 'truthordare'],
   },
   {
     name: 'giveaway',
-    description: 'Create and manage giveaways',
+    description: 'Buat dan kelola giveaway',
     members: ['gcreate', 'gend', 'gdelete', 'greroll'],
   },
   {
     name: 'ticket',
-    description: 'Support ticket system',
+    description: 'Sistem tiket dukungan',
     base: 'ticket', // sudah punya subcommand "setup", "dashboard"
     members: ['claim', 'close', 'priority'],
   },
   {
     name: 'verification',
-    description: 'Server verification system',
+    description: 'Sistem verifikasi server',
     base: 'verification', // sudah punya subcommand "setup", "remove", "dashboard"
     members: ['verify', 'autoverify'],
   },
   {
     name: 'welcome',
-    description: 'Welcome, goodbye, ban and booster messages plus auto-role',
+    description: 'Pesan welcome, goodbye, ban, dan booster plus auto-role',
     base: 'welcome', // sudah punya subcommand "dashboard"
     members: ['autorole'],
   },
   {
     name: 'boosterrole',
-    description: 'Custom role untuk Server Booster',
+    description: 'Role kustom untuk Server Booster',
     // Command "boosterrole" diserap jadi subcommand "message"
     // (lihat __groupSubcommandName pada file-nya) → "/boosterrole message".
     members: ['boosterrole'],
   },
   {
     name: 'notify',
-    description: 'TikTok live/video notifications',
+    description: 'Notifikasi TikTok live/video',
     // Tiap member adalah command mandiri yang diserap jadi subcommand /notify.
     // 'notifysetup' menampilkan sebagai "setup" (lihat __groupSubcommandName).
     members: [

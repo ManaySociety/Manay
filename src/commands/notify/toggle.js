@@ -23,7 +23,7 @@ const STATE_CHOICES = [
 export default {
   data: new SlashCommandBuilder()
     .setName('toggle')
-    .setDescription('Enable or disable a platform or event type.')
+    .setDescription('Aktifkan atau nonaktifkan platform atau jenis event.')
     .addStringOption((option) =>
       option
         .setName('target')

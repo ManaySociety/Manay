@@ -11,7 +11,7 @@ export default {
         .addSubcommand(subcommand =>
             subcommand
                 .setName('define')
-                .setDescription('Look up a word definition')
+                .setDescription('Cari definisi kata')
                 .addStringOption(option =>
                     option.setName('word')
                         .setDescription('The word to look up')
@@ -20,7 +20,7 @@ export default {
         .addSubcommand(subcommand =>
             subcommand
                 .setName('urban')
-                .setDescription('Search Urban Dictionary for definitions')
+                .setDescription('Cari definisi di Urban Dictionary')
                 .addStringOption(option =>
                     option.setName('term')
                         .setDescription('The term to look up on Urban Dictionary')

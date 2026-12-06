@@ -10,7 +10,7 @@ export default {
         .addSubcommand(subcommand =>
             subcommand
                 .setName('dashboard')
-                .setDescription('Open the Welcome, Goodbye, Ban, and Booster configuration dashboard')),
+                .setDescription('Buka dashboard konfigurasi Welcome, Goodbye, Ban, dan Booster')),
 
     async execute(interaction, config, client) {
         if (!interaction.memberPermissions?.has(PermissionFlagsBits.ManageGuild)) {

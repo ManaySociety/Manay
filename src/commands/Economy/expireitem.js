@@ -11,7 +11,7 @@ const AUTHORIZED_ROLE_ID = '1569773580185764026';
 export default {
     data: new SlashCommandBuilder()
         .setName('expireitem')
-        .setDescription('Expire an item from inventory or end an active potion effect')
+        .setDescription('Kedaluwarsakan item dari inventori atau akhiri efek potion aktif')
         .addUserOption((option) =>
             option
                 .setName('user')

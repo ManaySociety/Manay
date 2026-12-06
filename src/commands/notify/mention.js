@@ -29,7 +29,7 @@ function labelFor(type, roleId, userId) {
 export default {
   data: new SlashCommandBuilder()
     .setName('mention')
-    .setDescription('Configure the mention ping for notifications.')
+    .setDescription('Atur ping mention untuk notifikasi.')
     .addStringOption((option) =>
       option
         .setName('event')

@@ -32,7 +32,7 @@ export default {
         .addSubcommand(subcommand =>
             subcommand
                 .setName('setup')
-                .setDescription('Set up a new reaction role panel')
+                .setDescription('Siapkan panel reaction role baru')
                 .addChannelOption(option => 
                     option.setName('channel')
                         .setDescription('The channel to send the reaction role message to')
@@ -120,7 +120,7 @@ export default {
         .addSubcommand(subcommand =>
             subcommand
                 .setName('dashboard')
-                .setDescription('Manage and configure your reaction role panels')
+                .setDescription('Kelola dan atur panel reaction role kamu')
                 .addStringOption(option =>
                     option
                         .setName('panel')

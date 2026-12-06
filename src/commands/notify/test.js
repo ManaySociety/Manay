@@ -22,7 +22,7 @@ import { logger } from '../../utils/logger.js';
 export default {
   data: new SlashCommandBuilder()
     .setName('test')
-    .setDescription('Send sample notification embeds to verify the design.')
+    .setDescription('Kirim contoh embed notifikasi untuk cek desain.')
     .addStringOption((option) =>
       option
         .setName('event')

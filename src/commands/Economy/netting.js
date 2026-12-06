@@ -28,7 +28,7 @@ function getBestFishingNet(inventory) {
 export default {
     data: new SlashCommandBuilder()
         .setName('netting')
-        .setDescription('Cast your fishing net to catch several fish at once'),
+        .setDescription('Tebar jala untuk menangkap beberapa ikan sekaligus'),
 
     execute: withErrorHandling(async (interaction, config, client) => {
         const deferred = await InteractionHelper.safeDefer(interaction);

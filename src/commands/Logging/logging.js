@@ -15,12 +15,12 @@ export default {
         .addSubcommand((subcommand) =>
             subcommand
                 .setName('dashboard')
-                .setDescription('Open the logging dashboard — set channels, filters, and toggle categories.'),
+                .setDescription('Buka dashboard logging — atur channel, filter, dan aktif/nonaktifkan kategori.'),
         )
         .addSubcommand((subcommand) =>
             subcommand
                 .setName('channel')
-                .setDescription('Quick-set a log channel without opening the dashboard.')
+                .setDescription('Atur cepat channel log tanpa membuka dashboard.')
                 .addStringOption((option) =>
                     option
                         .setName('destination')

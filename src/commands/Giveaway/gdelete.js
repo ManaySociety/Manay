@@ -10,7 +10,7 @@ export default {
     data: new SlashCommandBuilder()
         .setName("gdelete")
         .setDescription(
-            "Deletes a giveaway message and removes it from the database.",
+            "Hapus pesan giveaway dan hapus dari database.",
         )
         .addStringOption((option) =>
             option

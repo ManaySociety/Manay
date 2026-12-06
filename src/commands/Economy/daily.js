@@ -13,7 +13,7 @@ const DAILY_AMOUNT = botConfig.economy?.dailyAmount ?? 100;
 export default {
     data: new SlashCommandBuilder()
         .setName('daily')
-        .setDescription('Claim your daily cash reward'),
+        .setDescription('Klaim hadiah uang harianmu'),
 
     execute: withErrorHandling(async (interaction, config, client) => {
         const deferred = await InteractionHelper.safeDefer(interaction);

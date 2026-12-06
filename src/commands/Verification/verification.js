@@ -16,7 +16,7 @@ export default {
         .addSubcommand(subcommand =>
             subcommand
                 .setName("setup")
-                .setDescription("Set up the verification system")
+                .setDescription("Siapkan sistem verifikasi")
                 .addChannelOption(option =>
                     option
                         .setName("verification_channel")
@@ -48,7 +48,7 @@ export default {
         .addSubcommand(subcommand =>
             subcommand
                 .setName("remove")
-                .setDescription("Remove verification from a user")
+                .setDescription("Hapus verifikasi dari pengguna")
                 .addUserOption(option =>
                     option
                         .setName("user")
@@ -59,7 +59,7 @@ export default {
         .addSubcommand(subcommand =>
             subcommand
                 .setName("dashboard")
-                .setDescription("Open the verification system configuration dashboard")
+                .setDescription("Buka dashboard konfigurasi sistem verifikasi")
         ),
 
     async execute(interaction, config, client) {

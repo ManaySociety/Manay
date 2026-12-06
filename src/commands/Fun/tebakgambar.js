@@ -33,7 +33,7 @@ function resolveAction(raw) {
 export default {
   data: new SlashCommandBuilder()
     .setName('tebakgambar')
-    .setDescription('Play a guess-the-image game with other members right in this channel.')
+    .setDescription('Main tebak gambar dengan member lain langsung di channel ini.')
     .addStringOption((option) =>
       option
         .setName('aksi')

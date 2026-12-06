@@ -27,7 +27,7 @@ const DEFAULT_LUCK_POTION_DURATION_MS = 5 * 60 * 1000;
 export default {
     data: new SlashCommandBuilder()
         .setName('buy')
-        .setDescription('Buy an item from the shop')
+        .setDescription('Beli item dari toko')
         .addStringOption(option =>
             option
                 .setName('item_id')

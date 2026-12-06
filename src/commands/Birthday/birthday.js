@@ -17,7 +17,7 @@ export default {
         .addSubcommand(subcommand =>
             subcommand
                 .setName('set')
-                .setDescription('Set your birthday')
+                .setDescription('Atur ulang tahunmu')
                 .addIntegerOption(option =>
                     option
                         .setName('month')
@@ -38,7 +38,7 @@ export default {
         .addSubcommand(subcommand =>
             subcommand
                 .setName('info')
-                .setDescription('View birthday information')
+                .setDescription('Lihat informasi ulang tahun')
                 .addUserOption(option =>
                     option
                         .setName('user')
@@ -49,22 +49,22 @@ export default {
         .addSubcommand(subcommand =>
             subcommand
                 .setName('list')
-                .setDescription('List all birthdays in the server')
+                .setDescription('Lihat semua ulang tahun di server')
         )
         .addSubcommand(subcommand =>
             subcommand
                 .setName('remove')
-                .setDescription('Remove your birthday')
+                .setDescription('Hapus ulang tahunmu')
         )
         .addSubcommand(subcommand =>
             subcommand
                 .setName('next')
-                .setDescription('Show upcoming birthdays')
+                .setDescription('Tampilkan ulang tahun yang akan datang')
         )
         .addSubcommand(subcommand =>
             subcommand
                 .setName('setchannel')
-                .setDescription('Set or disable the channel for birthday announcements. (Manage Server required)')
+                .setDescription('Atur atau nonaktifkan channel pengumuman ulang tahun. (Perlu Manage Server)')
                 .addChannelOption(option =>
                     option
                         .setName('channel')

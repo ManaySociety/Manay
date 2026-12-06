@@ -13,7 +13,7 @@ const FINE_PERCENTAGE = 0.1;
 export default {
     data: new SlashCommandBuilder()
         .setName('rob')
-        .setDescription('Attempt to rob another user (very risky)')
+        .setDescription('Coba rampok pengguna lain (sangat berisiko)')
         .addUserOption(option =>
             option
                 .setName('user')

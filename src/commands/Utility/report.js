@@ -13,7 +13,7 @@ export default {
         .addSubcommand(subcommand =>
             subcommand
                 .setName('file')
-                .setDescription('Report a user to the server moderation team.')
+                .setDescription('Laporkan pengguna ke tim moderasi server.')
                 .addUserOption(option =>
                     option
                         .setName('user')
@@ -31,7 +31,7 @@ export default {
         .addSubcommand(subcommand =>
             subcommand
                 .setName('setchannel')
-                .setDescription('Set the channel where user reports are sent. (Manage Server required)')
+                .setDescription('Atur channel tujuan laporan pengguna. (Perlu Manage Server)')
                 .addChannelOption(option =>
                     option
                         .setName('channel')

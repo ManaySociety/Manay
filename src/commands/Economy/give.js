@@ -9,7 +9,7 @@ import { InteractionHelper } from '../../utils/interactionHelper.js';
 export default {
     data: new SlashCommandBuilder()
         .setName('give')
-        .setDescription('Give an item from your inventory to another user')
+        .setDescription('Beri item dari inventori ke pengguna lain')
         .addUserOption(option =>
             option
                 .setName('user')

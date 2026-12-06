@@ -56,7 +56,7 @@ export default {
 
     data: new SlashCommandBuilder()
         .setName('servertransfer')
-        .setDescription('Move your wallet and bank balance from this server to another server you are in')
+        .setDescription('Pindahkan saldo dompet dan bank dari server ini ke server lain yang kamu ikuti')
         .addStringOption((option) =>
             option
                 .setName('server')

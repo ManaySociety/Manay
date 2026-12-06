@@ -43,12 +43,12 @@ export default {
     .addSubcommand((subcommand) =>
         subcommand
             .setName("setup")
-            .setDescription("Set up a new application")
+            .setDescription("Siapkan pendaftaran baru")
     )
     .addSubcommand((subcommand) =>
         subcommand
             .setName("review")
-            .setDescription("Approve or deny an application")
+            .setDescription("Setujui atau tolak pendaftaran")
             .addStringOption((option) =>
                 option
                     .setName("id")
@@ -59,7 +59,7 @@ export default {
     .addSubcommand((subcommand) =>
         subcommand
             .setName("list")
-            .setDescription("List all applications")
+            .setDescription("Lihat semua pendaftaran")
             .addStringOption((option) =>
                 option
                     .setName("status")
@@ -89,7 +89,7 @@ export default {
     .addSubcommand((subcommand) =>
         subcommand
             .setName("dashboard")
-            .setDescription("Open the applications configuration dashboard")
+            .setDescription("Buka dashboard konfigurasi pendaftaran")
             .addStringOption((option) =>
                 option
                     .setName("application")

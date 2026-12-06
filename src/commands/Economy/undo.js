@@ -10,7 +10,7 @@ import { logger } from '../../utils/logger.js';
 export default {
     data: new SlashCommandBuilder()
         .setName('undo')
-        .setDescription('Refund potions that were accidentally used too many (admin)')
+        .setDescription('Kembalikan potion yang tidak sengaja terpakai berlebihan (admin)')
         .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild)
         .addStringOption(option =>
             option

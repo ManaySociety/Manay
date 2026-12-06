@@ -15,7 +15,7 @@ export default {
     data: new SlashCommandBuilder()
         .setName("gend")
         .setDescription(
-            "Ends an active giveaway immediately and picks the winner(s).",
+            "Akhiri giveaway aktif sekarang dan pilih pemenangnya.",
         )
         .addStringOption((option) =>
             option

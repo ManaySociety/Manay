@@ -9,7 +9,7 @@ import { closeTicket } from '../../services/ticket.js';
 export default {
     data: new SlashCommandBuilder()
         .setName("close")
-        .setDescription("Closes the current ticket.")
+        .setDescription("Tutup tiket saat ini.")
         .setDMPermission(false)
         .addStringOption((option) =>
             option

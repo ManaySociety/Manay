@@ -20,7 +20,7 @@ const MAX_LEN = 500;
 export default {
   data: new SlashCommandBuilder()
     .setName('message')
-    .setDescription('Set the custom message posted before the embed.')
+    .setDescription('Atur pesan kustom yang dikirim sebelum embed.')
     .addStringOption((option) =>
       option
         .setName('event')

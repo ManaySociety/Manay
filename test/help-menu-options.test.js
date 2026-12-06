@@ -29,8 +29,8 @@ test('help menu keeps 25 categories within the select limit and exposes All Comm
 
 test('help menu keeps current setup and browsing guidance', async () => {
   const help = await createInitialHelpMenu({ user: { username: 'Manay' }, commands: new Map() });
-  const gettingStarted = help.embeds[0].data.fields.find((field) => field.name === '🚀 Getting Started');
-  const howItWorks = help.embeds[0].data.fields.find((field) => field.name === 'ℹ️ How It Works');
+  const gettingStarted = help.embeds[0].data.fields.find((field) => field.name === '🚀 Memulai');
+  const howItWorks = help.embeds[0].data.fields.find((field) => field.name === 'ℹ️ Cara Kerja');
 
   assert.ok(gettingStarted);
   assert.match(gettingStarted.value, /`\/configwizard`/);

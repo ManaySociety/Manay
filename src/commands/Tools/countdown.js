@@ -11,7 +11,7 @@ export { activeCountdowns };
 export default {
     data: new SlashCommandBuilder()
         .setName("countdown")
-        .setDescription("Start a countdown timer")
+        .setDescription("Mulai timer hitung mundur")
         .addIntegerOption((option) =>
             option
                 .setName("minutes")

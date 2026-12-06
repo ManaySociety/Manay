@@ -20,7 +20,7 @@ import { logger } from '../../utils/logger.js';
 export default {
   data: new SlashCommandBuilder()
     .setName('add')
-    .setDescription('Add a TikTok account to the monitor list.')
+    .setDescription('Tambahkan akun TikTok ke daftar pantau.')
     .addStringOption((option) =>
       option
         .setName('platform')

@@ -7,7 +7,7 @@ import { TitanBotError, ErrorTypes } from '../../utils/errorHandler.js';
 export default {
     data: new SlashCommandBuilder()
         .setName("ban")
-        .setDescription("Ban a user from the server")
+        .setDescription("Ban pengguna dari server")
         .addUserOption((option) =>
             option
                 .setName("target")

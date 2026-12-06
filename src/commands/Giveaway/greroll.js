@@ -14,7 +14,7 @@ import { InteractionHelper } from '../../utils/interactionHelper.js';
 export default {
     data: new SlashCommandBuilder()
         .setName("greroll")
-        .setDescription("Rerolls the winner(s) for an ended giveaway.")
+        .setDescription("Undi ulang pemenang giveaway yang sudah berakhir.")
         .addStringOption((option) =>
             option
                 .setName("messageid")
