@@ -80,3 +80,12 @@ test('stream-ended embed contains totals, end time, title, and peak viewers', ()
   assert.equal(fields['Peak Viewers'], '54');
   assert.equal(embed.footer.text, 'Powered by Manay');
 });
+
+test('stream-ended title omits a duplicated STREAM ENDED name prefix', () => {
+  const embed = buildEndedEmbed(client, 'tiktok', {
+    name: 'STREAM ENDED baba_donk.1',
+    username: 'baba_donk.1',
+  });
+
+  assert.equal(embed.title, `${platformEmoji('tiktok')} baba_donk.1 Stream Ended`);
+});

@@ -23,6 +23,7 @@ import {
  */
 export function buildEndedEmbed(client, platform, data = {}) {
   const name = data.name || data.username || 'Unknown';
+  const titleName = String(name).replace(/^\s*STREAM\s+ENDED\s+/i, '').trim() || String(name);
   const username = data.username ? String(data.username).replace(/^@/, '') : null;
   const fields = [];
 
@@ -43,7 +44,7 @@ export function buildEndedEmbed(client, platform, data = {}) {
 
   return buildEmbed({
     color: EMBED_COLORS.liveEnd,
-    title: `${platformEmoji(platform)} ${name} Stream Ended`,
+    title: `${platformEmoji(platform)} ${titleName} Stream Ended`,
     description: '**Stream has ended.**',
     url: data.url,
     thumbnail: data.thumbnail || data.avatar,
